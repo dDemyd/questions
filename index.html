@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демид и Аня: 20 вопросов</title>
+<meta name="claude:search" content="Карточки с двадцатью вопросами для разговора вдвоём, от смешных к серьёзным, и отдельный блок 18+ по согласию обоих. Листайте по одной, отвечайте по очереди; есть и полный список.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* вечерний разговор: одна крупная карточка, цвет теплеет по ступеням лесенки */
+:root{--bg:#eef0f8;--ink:#1d1b36;--soft:#5d5a7a;--line:#cfd1e4;--s1:#ffd978;--s2:#a9e4cf;--s3:#c9bbff;--s4:#ffb3c1;--s5:#ff9e7d;--on:#1d1b36;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15132a;--ink:#f1effc;--soft:#aaa6c9;--line:#35325a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15132a;--ink:#f1effc;--soft:#aaa6c9;--line:#35325a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Onest,system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:28px 18px 56px}
+h1,h2{font-family:Unbounded,Onest,sans-serif;text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(26px,7vw,38px)}
+p{margin:0}
+button{font:600 16px Onest,system-ui,sans-serif;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<style>header p{color:var(--soft);margin-top:10px}</style>
+<header>
+<h1>Демид и Аня</h1>
+<p>Двадцать вопросов лесенкой, от смешных к серьёзным. На каждый отвечаете оба, по очереди.</p>
+</header>
+
+<style>
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:24px 0 14px}
+.steps button{background:none;border:0;border-top:6px solid var(--line);color:var(--soft);padding:8px 0 0;font-size:13px;text-align:left}
+.steps button[aria-current="true"]{border-color:var(--c);color:var(--ink)}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;border-radius:24px}
+.card{flex:0 0 100%;min-width:0;scroll-snap-align:start;background:var(--c);color:var(--on);border-radius:24px;min-height:360px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.card .n{font:700 44px Unbounded,sans-serif}
+.card .q{font-size:clamp(21px,5.6vw,27px);line-height:1.38;font-weight:500}
+.card .who{font-size:15px;font-weight:600;border-top:2px solid rgba(29,27,54,.25);padding-top:12px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.nav button{border:2px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:12px 22px}
+.nav button.go{background:var(--ink);color:var(--bg)}
+.nav button:disabled{opacity:.35;cursor:default}
+#count{font-variant-numeric:tabular-nums;color:var(--soft)}
+</style>
+<div class="steps" id="steps"></div>
+<div class="deck" id="deck" aria-live="polite"></div>
+<div class="nav"><button id="prev">Назад</button><span id="count">1 из 20</span><button id="next" class="go">Дальше</button></div>
+
+<style>
+#adult{display:block;width:100%;margin-top:18px;padding:14px;border-radius:16px;border:2px dashed var(--line);background:none;color:var(--ink)}
+#adult[hidden]{display:none}
+</style>
+<button id="adult">18+ про секс. Открыть, если мы оба не против</button>
+<style>
+.tip{margin-top:30px;padding:16px 0;border-block:1px solid var(--line);color:var(--soft)}
+details{margin-top:24px}
+summary{cursor:pointer;font-weight:600}
+details h2{font-size:17px;margin:24px 0 8px}
+details li{margin-bottom:8px}
+</style>
+<p class="tip">На любой вопрос можно ответить «пас» без объяснений. Всё проходить не обязательно. Если на каком-то вопросе зацепились, спорите или смеётесь, не торопитесь дальше. Следующий подождёт до паузы.</p>
+<details id="all"><summary>Все вопросы списком</summary></details>
+</main>
+<script>
+const blocks=[
+["Разминка","var(--s1)",["Какой самый нелепый или смешной вывод обо мне мог сложиться после нашей единственной встречи?","Если бы про твою обычную неделю сняли сериал, в каком жанре он бы был и как бы называлась последняя серия?","Какая мелочь способна мгновенно поднять тебе настроение, даже если день пошёл не по плану?","На что ты способен(на) потратить деньги вообще не задумываясь, а на чём будешь принципиально экономить?","Какое твоё непопулярное мнение о еде, фильмах или отдыхе, за которое друзья обычно спорят с тобой?"]],
+["Быт и ритм","var(--s2)",["Идеальное воскресенье вдвоём: проснуться поздно и никуда не выходить, спонтанно сорваться в поездку или распланировать день по часам?","Ты скорее человек, который сначала всё продумает и изучит, как оно устроено, или сначала попробует, а по ходу разберётся?","Как ты обычно ведёшь себя, когда сильно устал(а) или зол(а): нужно, чтобы тебя не трогали, выслушали или отвлекли шуткой?","Какая бытовая привычка другого человека тебя почти не задевает, а какая быстро начнёт раздражать?","Что для тебя важнее в свободное время: тишина и личное пространство или движение, люди и новые впечатления?"]],
+["Ценности","var(--s3)",["Каким решением за последние пару лет ты особенно гордишься, даже если со стороны оно казалось обычным?","В какой момент ты чувствуешь себя максимально собой, без желания кому-то нравиться или соответствовать ожиданиям?","Что в людях сразу вызывает у тебя уважение, а от чего мгновенно пропадает желание общаться дальше?","Какую привычку или черту характера ты в себе постепенно меняешь прямо сейчас?","Есть ли мечта или идея, которую ты всё откладываешь «на потом», хотя на самом деле очень хочешь попробовать?"]],
+["Отношения","var(--s4)",["Как ты обычно показываешь человеку, что он тебе дорог: словами, заботой в мелочах, временем вместе или юмором?","Что для тебя в паре означает «мы на одной волне»?","Как, по-твоему, лучше всего решать спор: обсудить всё сразу на месте или взять паузу и вернуться к разговору, когда остынете?","Насколько тебе важно, чтобы у партнёра были общие с тобой хобби и друзья, или комфортнее, когда у каждого есть свой отдельный мир?","Какой момент или деталь из сегодняшнего вечера тебе хотелось бы запомнить?"]]];
+const $=id=>document.getElementById(id);
+let n=0,cur=0;
+function add([name,c,qs],b){
+  const s=document.createElement('button');s.textContent=name;s.style.setProperty('--c',c);s.onclick=()=>go(b*5);$('steps').append(s);
+  const h=document.createElement('h2');h.textContent=name;
+  const ol=document.createElement('ol');ol.start=b*5+1;
+  qs.forEach(q=>{
+    n++;
+    const a=document.createElement('article');a.className='card';a.style.setProperty('--c',c);
+    a.innerHTML='<span class="n">'+n+'</span><p class="q"></p><p class="who">'+(n%2?'Первой отвечает Аня':'Первым отвечает Демид')+'</p>';
+    a.querySelector('.q').textContent=q;$('deck').append(a);
+    const li=document.createElement('li');li.textContent=q;ol.append(li);
+  });
+  $('all').append(h,ol);
+}
+blocks.forEach(add);
+const adult=["18+","var(--s5)",["Что тебя по-настоящему притягивает в человеке ещё до первого прикосновения?","Какой миф о сексе из фильмов или интернета кажется тебе самым нелепым?","Тебе проще говорить о желаниях прямо, намёками или без слов?","Когда, по-твоему, в отношениях наступает подходящее время для секса?","Что помогает тебе чувствовать себя спокойно в близости, и где проходит твоё твёрдое «нет»?"]];
+$('adult').onclick=()=>{add(adult,4);$('adult').hidden=true;paint();go(20)};
+const deck=$('deck');
+function paint(){
+  $('count').textContent=(cur+1)+' из '+n;
+  $('prev').disabled=cur===0;$('next').disabled=cur===n-1;
+  [...$('steps').children].forEach((s,i)=>s.setAttribute('aria-current',i===Math.floor(cur/5)));
+}
+function go(i){cur=Math.max(0,Math.min(n-1,i));deck.scrollTo({left:deck.children[cur].offsetLeft-deck.children[0].offsetLeft,behavior:'smooth'});paint()}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+let t;deck.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{cur=Math.round(deck.scrollLeft/(deck.clientWidth+14));paint()},100)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+paint();
+</script>
+</body>
+</html>
