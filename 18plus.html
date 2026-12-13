@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>25 вопросов 18+</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* та же палитра и карточки, что в index.html */
+:root{--bg:#eef0f8;--ink:#1d1b36;--soft:#5d5a7a;--line:#cfd1e4;--s1:#ffd978;--s2:#a9e4cf;--s3:#c9bbff;--s4:#ffb3c1;--s5:#ff9e7d;--on:#1d1b36;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#15132a;--ink:#f1effc;--soft:#aaa6c9;--line:#35325a;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Onest,system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:28px 18px 56px}
+h1,h2{font-family:Unbounded,Onest,sans-serif;text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(26px,7vw,38px)}
+p{margin:0}
+a{color:inherit}
+button{font:600 16px Onest,system-ui,sans-serif;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.back{display:inline-block;margin-bottom:18px;color:var(--soft);font-size:15px}
+header p{color:var(--soft);margin-top:10px}
+#open{display:block;width:100%;margin-top:24px;padding:16px;border:0;border-radius:16px;background:var(--ink);color:var(--bg)}
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:24px 0 14px}
+.steps button{background:none;border:0;border-top:6px solid var(--line);color:var(--soft);padding:8px 0 0;font-size:13px;text-align:left}
+.steps button[aria-current="true"]{border-color:var(--c);color:var(--ink)}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;border-radius:24px}
+.card{flex:0 0 100%;min-width:0;scroll-snap-align:start;background:var(--c);color:var(--on);border-radius:24px;min-height:360px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.card .n{font:700 44px Unbounded,sans-serif}
+.card .q{font-size:clamp(21px,5.6vw,27px);line-height:1.38;font-weight:500}
+.card .who{font-size:15px;font-weight:600;border-top:2px solid rgba(29,27,54,.25);padding-top:12px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.nav button{border:2px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:12px 22px}
+.nav button.go{background:var(--ink);color:var(--bg)}
+.nav button:disabled{opacity:.35;cursor:default}
+#count{font-variant-numeric:tabular-nums;color:var(--soft)}
+.tip{margin-top:30px;padding:16px 0;border-block:1px solid var(--line);color:var(--soft)}
+details{margin-top:24px}
+summary{cursor:pointer;font-weight:600}
+details h2{font-size:17px;margin:24px 0 8px}
+details li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← К первым двадцати</a>
+<header>
+<h1>25 вопросов 18+</h1>
+<p>Про желания, вкусы и границы. На каждый отвечаете оба, по очереди.</p>
+</header>
+
+<button id="open">Нам обоим есть 18, и мы оба не против</button>
+
+<div id="game" hidden>
+<div class="steps" id="steps"></div>
+<div class="deck" id="deck"></div>
+<div class="nav"><button id="prev">Назад</button><span id="count" aria-live="polite"></span><button id="next" class="go">Дальше</button></div>
+<p class="tip">«Пас» работает без объяснений, а передумать можно в любой момент. Ответ на вопрос ни к чему не обязывает: это разговор, а не обещание.</p>
+<details id="all"><summary>Все вопросы списком</summary></details>
+</div>
+</main>
+<script>
+const blocks=[
+["Искра","var(--s1)",["Какой комплимент о твоей внешности или теле тебе по-настоящему приятно слышать?","Что заводит тебя быстрее: голос, запах, взгляд или то, как человек двигается?","Какие поцелуи тебе нравятся больше: медленные и долгие или резкие и жадные?","Где прикосновение действует на тебя сильнее всего, если не называть очевидные места?","Какая одежда или бельё на партнёре кажется тебе самой сексуальной?"]],
+["Настрой","var(--s2)",["Что тебе ближе: спонтанный секс или когда весь день предвкушаешь вечер?","Свет включён, приглушён или выключен? И почему?","Утро, день или ночь: когда тебе больше всего хочется близости?","Что тебе нравится слышать во время секса: музыку, тишину, дыхание или слова?","Откровенная переписка тебя заводит, смешит или смущает?"]],
+["Желания","var(--s3)",["Сколько прелюдии для тебя в самый раз, и что в ней самое важное?","Тебе больше нравится вести, отдавать инициативу или меняться ролями?","Какая фантазия возвращается к тебе чаще других? Хочется воплотить её или пусть останется фантазией?","Что тебе давно хочется попробовать, но пока не было случая или подходящего человека?","Игрушки, повязка на глаза, ролевые игры: чему ты скажешь «да», чему «нет», а чему «может быть»?"]],
+["Границы","var(--s4)",["Какое слово или знак нам подойдёт, чтобы сразу остановиться?","Как тебе сказать «не сегодня», чтобы это не задело?","Когда и как тебе комфортно обсуждать защиту и анализы?","О чём в сексе тебе труднее всего говорить вслух?","Фото, переписка, рассказы друзьям: что из личного должно остаться только между двумя?"]],
+["После","var(--s5)",["Чего тебе хочется сразу после секса: обниматься, болтать, есть или спать?","Как лучше сказать тебе, что в постели хочется по-другому?","Секс без чувств: это для тебя возможно или одно без другого не работает?","Что делает ночь незабываемой: техника, эмоции или сам человек?","К какому вопросу из этого списка тебе хочется вернуться и поговорить подробнее?"]]];
+const $=id=>document.getElementById(id);
+const deck=$('deck');
+let n=0,cur=0,target=null; // target: карточка, к которой сейчас едет прокрутка по кнопке
+blocks.forEach(([name,c,qs],b)=>{
+  const s=document.createElement('button');s.textContent=name;s.style.setProperty('--c',c);s.onclick=()=>go(b*5);$('steps').append(s);
+  const h=document.createElement('h2');h.textContent=name;
+  const ol=document.createElement('ol');ol.start=b*5+1;
+  qs.forEach(q=>{
+    n++;
+    const a=document.createElement('article');a.className='card';a.style.setProperty('--c',c);
+    a.innerHTML='<span class="n">'+n+'</span><p class="q"></p><p class="who">'+(n%2?'Первым отвечает Демид':'Первой отвечает Аня')+'</p>';
+    a.querySelector('.q').textContent=q;deck.append(a);
+    const li=document.createElement('li');li.textContent=q;ol.append(li);
+  });
+  $('all').append(h,ol);
+});
+function paint(){
+  $('count').textContent=(cur+1)+' из '+n;
+  $('prev').disabled=cur===0;$('next').disabled=cur===n-1;
+  [...$('steps').children].forEach((s,i)=>s.setAttribute('aria-current',i===Math.floor(cur/5)));
+}
+function go(i){
+  cur=target=Math.max(0,Math.min(n-1,i));
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  deck.scrollTo({left:deck.children[cur].offsetLeft-deck.children[0].offsetLeft,behavior:calm?'auto':'smooth'});
+  paint();
+}
+$('open').onclick=()=>{$('open').hidden=true;$('game').hidden=false;paint();$('next').focus({preventScroll:true})};
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+let t;deck.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{
+  const at=Math.round(deck.scrollLeft/(deck.clientWidth+14));
+  if(target!==null&&at!==target)return;
+  target=null;cur=at;paint();
+},100)});
+['pointerdown','touchstart','wheel'].forEach(e=>deck.addEventListener(e,()=>{target=null},{passive:true}));
+addEventListener('keydown',e=>{if($('game').hidden)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+</script>
+</body>
+</html>
